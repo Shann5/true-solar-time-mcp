@@ -11,10 +11,46 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { toTrueSolarTime, hourBranchContext, BOUNDARY_RISK_MINUTES } from './solar-time.js'
 
+/** All tools are pure lookups/computation: read-only, idempotent, closed-world */
+const PURE_TOOL = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const
+
+const TST_OUTPUT = {
+  correctedTime: z
+    .object({ year: z.number(), month: z.number(), day: z.number(), hour: z.number(), minute: z.number() })
+    .describe('True solar time at the birthplace — cast the chart from this'),
+  correctionMinutes: z.number().describe('Total correction relative to the reported wall-clock time'),
+  parts: z
+    .object({
+      dstMinutes: z.number().describe('Daylight-saving component (≤ 0)'),
+      longitudeMinutes: z.number().describe('Longitude-vs-standard-meridian component'),
+      equationOfTimeMinutes: z.number().describe('Equation-of-time component'),
+    })
+    .describe('The three components always sum exactly to correctionMinutes'),
+  hourBranch: z.string().describe('Two-hour branch (子丑寅…) the corrected time falls in'),
+  neighborBranch: z.string().describe('Branch on the other side of the nearest boundary'),
+  minutesToBoundary: z.number().describe('Minutes to the nearest hour-branch boundary; 0 = exactly on it'),
+  boundaryRisk: z.boolean().describe(`Within ${BOUNDARY_RISK_MINUTES} min of a boundary — cast both candidate hours`),
+  nonexistentWallTime: z.object({
+    hit: z.boolean().describe('True if the reported clock time never existed (spring-forward DST gap)'),
+    gapMinutes: z.number().describe('Width of the gap in minutes; 0 when hit is false'),
+  }),
+  dst: z.object({ active: z.boolean(), abbr: z.string().describe("Zone abbreviation, e.g. 'PDT'") }),
+  timeZone: z.string().describe('IANA zone the correction was computed against'),
+  longitude: z.number().describe('Longitude normalized to within ±180° of the zone standard meridian'),
+}
+
 export function buildServer(): McpServer {
   const server = new McpServer({
     name: 'true-solar-time',
     version: '1.1.0',
+    title: 'True Solar Time',
+    websiteUrl: 'https://auspiceoracle.com/en/content/true-solar-time',
+    icons: [{ src: 'https://auspiceoracle.com/apple-icon.png', mimeType: 'image/png', sizes: ['180x180'] }],
   })
 
   server.registerTool(
@@ -29,11 +65,11 @@ export function buildServer(): McpServer {
         'clock time even existed (spring-forward DST gaps, e.g. China 1986–91). ' +
         'Deterministic: same input, same output, every time.',
       inputSchema: {
-        year: z.number().int().min(1800).max(2200).describe('Birth year (Gregorian)'),
-        month: z.number().int().min(1).max(12),
-        day: z.number().int().min(1).max(31),
-        hour: z.number().int().min(0).max(23).describe('Recorded wall-clock hour, 24h'),
-        minute: z.number().int().min(0).max(59),
+        year: z.number().int().min(1800).max(2200).describe('Birth year, Gregorian calendar'),
+        month: z.number().int().min(1).max(12).describe('Birth month, 1–12'),
+        day: z.number().int().min(1).max(31).describe('Birth day of month, 1–31'),
+        hour: z.number().int().min(0).max(23).describe('Recorded wall-clock hour, 24-hour format'),
+        minute: z.number().int().min(0).max(59).describe('Recorded wall-clock minute, 0–59'),
         timeZone: z
           .string()
           .describe("IANA time zone of the birthplace, e.g. 'Asia/Shanghai', 'America/Vancouver'"),
@@ -43,6 +79,8 @@ export function buildServer(): McpServer {
           .max(180)
           .describe('Birthplace longitude in degrees, east positive (Ürümqi ≈ 87.6, Vancouver ≈ -123.1)'),
       },
+      outputSchema: TST_OUTPUT,
+      annotations: { ...PURE_TOOL, title: 'True solar time correction' },
     },
     async ({ year, month, day, hour, minute, timeZone, longitude }) => {
       let info
@@ -77,10 +115,20 @@ export function buildServer(): McpServer {
         .join('\n')
 
       return {
-        content: [
-          { type: 'text' as const, text: summary },
-          { type: 'text' as const, text: JSON.stringify(info, null, 2) },
-        ],
+        content: [{ type: 'text' as const, text: summary }],
+        structuredContent: {
+          correctedTime: { year: info.year, month: info.month, day: info.day, hour: info.hour, minute: info.minute },
+          correctionMinutes: info.correctionMinutes,
+          parts: info.parts,
+          hourBranch: info.hourBranch,
+          neighborBranch: info.neighborBranch,
+          minutesToBoundary: info.minutesToBoundary,
+          boundaryRisk: info.boundaryRisk,
+          nonexistentWallTime: info.nonexistentWallTime,
+          dst: info.dst,
+          timeZone: info.timeZone,
+          longitude: info.longitude,
+        },
       }
     }
   )
@@ -93,21 +141,30 @@ export function buildServer(): McpServer {
         'Which two-hour branch (子丑寅卯…) a given time falls in, and how many minutes it sits from the ' +
         'nearest branch boundary. Use on an already-corrected time; for raw birth records use true_solar_time.',
       inputSchema: {
-        hour: z.number().int().min(0).max(23),
-        minute: z.number().int().min(0).max(59),
+        hour: z.number().int().min(0).max(23).describe('Hour of day, 24-hour format (already solar-corrected)'),
+        minute: z.number().int().min(0).max(59).describe('Minute, 0–59'),
       },
+      outputSchema: {
+        branch: z.string().describe('Two-hour branch the time falls in'),
+        neighborBranch: z.string().describe('Branch on the other side of the nearest boundary'),
+        minutesToBoundary: z.number().describe('Minutes to the nearest branch boundary'),
+        boundaryRisk: z.boolean().describe(`Within ${BOUNDARY_RISK_MINUTES} min of a boundary`),
+      },
+      annotations: { ...PURE_TOOL, title: 'Hour branch of a clock time' },
     },
     async ({ hour, minute }) => {
       const hb = hourBranchContext(hour, minute)
+      const boundaryRisk = hb.minutes <= BOUNDARY_RISK_MINUTES
       return {
         content: [
           {
             type: 'text' as const,
             text: `${hb.branch} — ${hb.minutes} min from the ${hb.neighbor} boundary${
-              hb.minutes <= BOUNDARY_RISK_MINUTES ? ' (⚠ boundary risk: cast both candidates)' : ''
+              boundaryRisk ? ' (⚠ boundary risk: cast both candidates)' : ''
             }`,
           },
         ],
+        structuredContent: { branch: hb.branch, neighborBranch: hb.neighbor, minutesToBoundary: hb.minutes, boundaryRisk },
       }
     }
   )
