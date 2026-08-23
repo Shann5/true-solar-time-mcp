@@ -1,6 +1,7 @@
 {
   "name": "true-solar-time-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.shann5/true-solar-time",
   "description": "True solar time correction for BaZi / Four Pillars charts — historical DST + longitude + equation of time. The step most chart calculators skip. MCP server + CLI + library.",
   "keywords": [
     "bazi",
