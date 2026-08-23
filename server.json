@@ -1,20 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.shann5/true-solar-time",
-  "description": "True solar time correction for BaZi / Four Pillars charts — historical DST + longitude + equation of time, with hour-branch boundary distance and nonexistent-clock-time detection. The step most calculators skip.",
+  "name": "io.github.Shann5/true-solar-time",
+  "description": "True solar time correction for BaZi charts: historical DST, longitude, equation of time.",
   "title": "True Solar Time",
   "websiteUrl": "https://auspiceoracle.com/en/content/true-solar-time",
   "repository": {
     "url": "https://github.com/Shann5/true-solar-time-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "true-solar-time-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       }
