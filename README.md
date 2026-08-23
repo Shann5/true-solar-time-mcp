@@ -67,6 +67,8 @@ Tools:
 - **`true_solar_time`** — full correction: corrected instant, DST/longitude/EoT breakdown (the three always sum exactly to the total), hour branch, boundary distance, nonexistent-time detection.
 - **`hour_branch`** — branch membership and boundary distance for an already-corrected time.
 
+The **hosted endpoint additionally exposes `cast_pillars`** — solar-corrected four pillars with hidden stems, Na Yin and luck cycles, computed by the production Auspice Oracle engine (closed source; same conventions as the [published methodology](https://auspiceoracle.com/en/method)). Facts only — no strength verdicts, no interpretation.
+
 If you're building a BaZi skill or agent: call `true_solar_time` **before** casting, and pass the corrected time to your caster. An LLM cannot do this conversion in-context — the equation of time is a trigonometric series and the DST history lives in a database, not in model weights.
 
 ## Library
