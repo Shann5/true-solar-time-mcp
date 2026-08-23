@@ -38,6 +38,19 @@ The full methodology — every constant, threshold, and convention, including th
 
 ## MCP server
 
+**Hosted endpoint (no install):** `https://auspiceoracle.com/mcp` — stateless streamable HTTP, no auth. Works as a claude.ai custom connector or in any MCP client that speaks streamable HTTP:
+
+```json
+{
+  "mcpServers": {
+    "true-solar-time": { "url": "https://auspiceoracle.com/mcp" }
+  }
+}
+```
+
+**Local (stdio):**
+
+
 ```json
 {
   "mcpServers": {
