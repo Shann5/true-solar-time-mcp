@@ -7,7 +7,7 @@
   "long_description": "Most BaZi calculators cast from the clock time on the birth certificate. That is the wrong instant: the pillars turn on the sun's time at the birthplace, which differs from the clock by daylight saving that was in effect, by longitude against the zone meridian, and by the equation of time. Get it wrong near an hour boundary and the hour pillar itself is wrong.\n\nThis extension does the correction first, then casts. Two tools run entirely on your machine (true solar time, hour branch). Three run on the hosted Auspice Oracle engine: casting the four pillars with hidden stems, Na Yin and luck cycles; and a two-step personality sketch where the assistant writes the prose and the server frames it.\n\nThe sketch is deliberately narrow. It works from chart facts only — day master, season, stems, hidden stems, Na Yin — and makes no strength verdict, no favorable-element judgement, no Ten Gods derivation and no luck-cycle predictions. BaZi here is a mirror, not a prophecy.",
   "author": {
     "name": "Shan Liu",
-    "url": "https://auspiceoracle.com/en/about"
+    "url": "https://github.com/Shann5"
   },
   "homepage": "https://auspiceoracle.com/en/chart",
   "documentation": "https://auspiceoracle.com/en/method",
@@ -18,14 +18,24 @@
   },
   "license": "MIT",
   "icon": "icon.png",
-  "privacy_policies": ["https://auspiceoracle.com/en/privacy"],
-  "keywords": ["bazi", "four-pillars", "chinese-astrology", "true-solar-time", "astrology"],
+  "privacy_policies": [
+    "https://auspiceoracle.com/en/privacy"
+  ],
+  "keywords": [
+    "bazi",
+    "four-pillars",
+    "chinese-astrology",
+    "true-solar-time",
+    "astrology"
+  ],
   "server": {
     "type": "node",
     "entry_point": "server/desktop.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/desktop.js"]
+      "args": [
+        "${__dirname}/server/desktop.js"
+      ]
     }
   },
   "tools": [
@@ -52,7 +62,11 @@
   ],
   "tools_generated": false,
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
     "runtimes": {
       "node": ">=18.0.0"
     }
