@@ -3,8 +3,8 @@
   "name": "auspice-bazi",
   "display_name": "Auspice BaZi — Chart & Personality Sketch",
   "version": "1.2.0",
-  "description": "Cast a BaZi (Four Pillars) chart from true solar time — historical DST, longitude and equation of time included — then get a short personality sketch written in your own words.",
-  "long_description": "Most BaZi calculators cast from the clock time on the birth certificate. That is the wrong instant: the pillars turn on the sun's time at the birthplace, which differs from the clock by daylight saving that was in effect, by longitude against the zone meridian, and by the equation of time. Get it wrong near an hour boundary and the hour pillar itself is wrong.\n\nThis extension does the correction first, then casts. Two tools run entirely on your machine (true solar time, hour branch). Three run on the hosted Auspice Oracle engine: casting the four pillars with hidden stems, Na Yin and luck cycles; and a two-step personality sketch where the assistant writes the prose and the server frames it.\n\nThe sketch is deliberately narrow. It works from chart facts only — day master, season, stems, hidden stems, Na Yin — and makes no strength verdict, no favorable-element judgement, no Ten Gods derivation and no luck-cycle predictions. BaZi here is a mirror, not a prophecy.",
+  "description": "A self-reflection companion built on the Chinese BaZi (Four Pillars) framework: cast an accurate chart from true solar time, then use it as a structured mirror for self-understanding — not fortune-telling.",
+  "long_description": "BaZi (Four Pillars of Destiny) is a centuries-old Chinese framework that maps a birth moment onto a vocabulary of temperament — day master, five elements, hidden stems. Used well, it is less a prediction machine than a structured mirror: a set of images precise enough to argue with, which is where self-reflection actually starts.\n\nThis extension takes both halves seriously.\n\nThe accuracy half: most calculators cast from the clock time on the birth record, which is the wrong instant. The pillars turn on the sun's time at the birthplace — historical daylight saving, longitude against the zone meridian, and the equation of time all shift it, sometimes across an hour boundary, changing the chart itself. This extension corrects first, then casts, and shows you exactly what a naive calculator would have gotten wrong.\n\nThe self-knowledge half: a two-step personality sketch. The server supplies chart facts and a strict template — an image of your day master, one contrast between your visible and hidden stems, and one small self-observation to try today; your assistant writes the prose, the server frames the finished sheet. It ends the same way every time: BaZi here is a mirror, not a prophecy — whether it reflects you is yours to judge.\n\nDeliberate limits: no strength verdicts, no favorable-element judgements, no Ten Gods derivation, no luck-cycle predictions, no event forecasting. Two tools run offline on your machine; casting and the sketch run on the hosted Auspice Oracle engine (single stateless request, birth details not stored).",
   "author": {
     "name": "Shan Liu",
     "url": "https://github.com/Shann5"
@@ -22,11 +22,13 @@
     "https://auspiceoracle.com/en/privacy"
   ],
   "keywords": [
+    "self-reflection",
     "bazi",
     "four-pillars",
     "chinese-astrology",
     "true-solar-time",
-    "astrology"
+    "personality",
+    "journaling"
   ],
   "server": {
     "type": "node",
