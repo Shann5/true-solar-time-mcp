@@ -88,6 +88,34 @@ const r = toTrueSolarTime(1992, 6, 15, 7, 10, 'Asia/Shanghai', 87.6)
 - Historical time zones come from your runtime's ICU data (Node ≥ 18). We do not maintain our own tables.
 - When the standard offset itself changed mid-year (Russia 2011), the DST/longitude split of the *breakdown* can attribute imperfectly; the total correction is always computed from the actual offset and is unaffected.
 
+## Desktop extension (Claude Desktop)
+
+The MCPB bundle in the [releases](https://github.com/Shann5/true-solar-time-mcp/releases) packages this server for one-click install, with the full charting flow added:
+
+| Tool | Where it runs |
+|---|---|
+| `true_solar_time`, `hour_branch` | locally, offline, from the code in this repo |
+| `cast_chart`, `personality_sketch`, `compose_sketch` | remotely, on `https://auspiceoracle.com/mcp/bazi` |
+
+Casting the four pillars needs the production engine (solar-term instants, luck-cycle start dates, the late-Zi convention), which is not part of this package — so the bundle forwards those three calls over HTTPS and passes the result through unchanged. Build it yourself with `npm run build:mcpb`.
+
+The same hosted endpoint works as a plain remote MCP server, no install required:
+
+```bash
+claude mcp add --transport http bazi https://auspiceoracle.com/mcp/bazi
+```
+
+## Privacy Policy
+
+Full policy: **https://auspiceoracle.com/en/privacy**
+
+- **Local tools** (`true_solar_time`, `hour_branch`) send nothing anywhere. No network, no telemetry, no files written.
+- **Remote tools** (`cast_chart`, `personality_sketch`, `compose_sketch`) send the birth details you provide — date, clock time, IANA time zone, longitude, and for casting the gender flag that sets luck-cycle direction — to `https://auspiceoracle.com/mcp/bazi` over HTTPS, to compute that one response.
+- **No name, no email, no account, no authentication** is asked for or accepted by that endpoint.
+- **Nothing is persisted**: the endpoint is stateless and does not store birth details or results, and does not use them for training. Standard edge request logs (IP, timestamp, path) are kept by the CDN for abuse prevention; request bodies are not logged.
+- **No third parties** receive the data; the endpoint calls no external service.
+- **Retention**: none for request content. **Contact**: https://github.com/Shann5/true-solar-time-mcp/issues or the contact route on auspiceoracle.com.
+
 ## Relationship to auspiceoracle.com
 
 This is an extracted mirror of the solar-time layer of the engine behind [Auspice Oracle](https://auspiceoracle.com). The main engine is the source of truth; the golden tests here pin this mirror to the same published examples. Bug reports are very welcome; PRs that change the conventions above will be declined (a convention fork would make the published methodology untrue).

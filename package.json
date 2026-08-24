@@ -1,6 +1,6 @@
 {
   "name": "true-solar-time-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mcpName": "io.github.Shann5/true-solar-time",
   "description": "True solar time correction for BaZi / Four Pillars charts — historical DST + longitude + equation of time. The step most chart calculators skip. MCP server + CLI + library.",
   "keywords": [
@@ -27,7 +27,8 @@
   "bin": {
     "true-solar-time-mcp": "dist/index.js",
     "true-solar-time": "dist/cli.js",
-    "true-solar-time-http": "dist/http.js"
+    "true-solar-time-http": "dist/http.js",
+    "auspice-bazi-desktop": "dist/desktop.js"
   },
   "files": [
     "dist"
@@ -38,7 +39,8 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "build:mcpb": "npm run build && node scripts/pack-mcpb.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.0",

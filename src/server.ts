@@ -44,12 +44,16 @@ const TST_OUTPUT = {
   longitude: z.number().describe('Longitude normalized to within ±180° of the zone standard meridian'),
 }
 
-export function buildServer(): McpServer {
+/**
+ * @param identity overrides for the desktop-extension build, which ships extra
+ * (remote) tools and therefore introduces itself under its own name.
+ */
+export function buildServer(identity?: { name: string; version: string; title: string; websiteUrl: string }): McpServer {
   const server = new McpServer({
-    name: 'true-solar-time',
-    version: '1.1.0',
-    title: 'True Solar Time',
-    websiteUrl: 'https://auspiceoracle.com/en/content/true-solar-time',
+    name: identity?.name ?? 'true-solar-time',
+    version: identity?.version ?? '1.1.0',
+    title: identity?.title ?? 'True Solar Time',
+    websiteUrl: identity?.websiteUrl ?? 'https://auspiceoracle.com/en/content/true-solar-time',
     icons: [{ src: 'https://auspiceoracle.com/apple-icon.png', mimeType: 'image/png', sizes: ['180x180'] }],
   })
 

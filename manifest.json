@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "auspice-bazi",
+  "display_name": "Auspice BaZi — Chart & Personality Sketch",
+  "version": "1.2.0",
+  "description": "Cast a BaZi (Four Pillars) chart from true solar time — historical DST, longitude and equation of time included — then get a short personality sketch written in your own words.",
+  "long_description": "Most BaZi calculators cast from the clock time on the birth certificate. That is the wrong instant: the pillars turn on the sun's time at the birthplace, which differs from the clock by daylight saving that was in effect, by longitude against the zone meridian, and by the equation of time. Get it wrong near an hour boundary and the hour pillar itself is wrong.\n\nThis extension does the correction first, then casts. Two tools run entirely on your machine (true solar time, hour branch). Three run on the hosted Auspice Oracle engine: casting the four pillars with hidden stems, Na Yin and luck cycles; and a two-step personality sketch where the assistant writes the prose and the server frames it.\n\nThe sketch is deliberately narrow. It works from chart facts only — day master, season, stems, hidden stems, Na Yin — and makes no strength verdict, no favorable-element judgement, no Ten Gods derivation and no luck-cycle predictions. BaZi here is a mirror, not a prophecy.",
+  "author": {
+    "name": "Shan Liu",
+    "url": "https://auspiceoracle.com/en/about"
+  },
+  "homepage": "https://auspiceoracle.com/en/chart",
+  "documentation": "https://auspiceoracle.com/en/method",
+  "support": "https://github.com/Shann5/true-solar-time-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shann5/true-solar-time-mcp.git"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "privacy_policies": ["https://auspiceoracle.com/en/privacy"],
+  "keywords": ["bazi", "four-pillars", "chinese-astrology", "true-solar-time", "astrology"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/desktop.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/desktop.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "true_solar_time",
+      "description": "Convert a recorded birth time into true solar time — DST + longitude + equation of time, decomposed. Runs locally."
+    },
+    {
+      "name": "hour_branch",
+      "description": "Which two-hour branch a time falls in, and minutes to the nearest boundary. Runs locally."
+    },
+    {
+      "name": "cast_chart",
+      "description": "Cast the four pillars from true solar time, with hidden stems, Na Yin and luck cycles, plus what a naive calculator would get wrong. Runs on auspiceoracle.com."
+    },
+    {
+      "name": "personality_sketch",
+      "description": "Chart facts plus a fill-in template for the assistant to write a short personality sketch. Runs on auspiceoracle.com."
+    },
+    {
+      "name": "compose_sketch",
+      "description": "Frames the assistant's three sections into the finished sketch sheet. Runs on auspiceoracle.com."
+    }
+  ],
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
