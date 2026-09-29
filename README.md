@@ -36,6 +36,8 @@ It does not cast charts, pick favorable elements, or interpret anything. Casting
 
 The full methodology — every constant, threshold, and convention, including the ones this library uses — is published at **[auspiceoracle.com/en/method](https://auspiceoracle.com/en/method)**. Three worked examples with full derivations: **[the birth-time test](https://auspiceoracle.com/en/content/birth-time-test)**. Background essay: **[true solar time](https://auspiceoracle.com/en/content/true-solar-time)**.
 
+To try it on your own birth data without installing anything: **[free BaZi calculator](https://auspiceoracle.com/en/chart)** (true solar time applied).
+
 ## MCP server
 
 **Hosted endpoint (no install):** `https://auspiceoracle.com/mcp` — stateless streamable HTTP, no auth. Works as a claude.ai custom connector or in any MCP client that speaks streamable HTTP:
