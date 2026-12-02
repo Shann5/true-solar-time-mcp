@@ -1,5 +1,7 @@
 # true-solar-time-mcp
 
+[![Shann5/true-solar-time-mcp MCP server](https://glama.ai/mcp/servers/Shann5/true-solar-time-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Shann5/true-solar-time-mcp)
+
 **True solar time correction for BaZi / Four Pillars charts — the step most calculators skip.**
 
 An MCP server, CLI, and TypeScript library that converts a recorded birth time (wall clock + IANA time zone + longitude) into the sun's actual time at the birthplace. Deterministic: same input, same output, every time.
